@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoftMebel AI — помощник мастера мягкой мебели</title>
+<style>
+:root{--bg:#f6f1ea;--card:#fffdf9;--ink:#2b2622;--mut:#7a6f64;--pri:#1f5c4d;--on:#fff;--acc:#c4572f;--line:#e4dacd;--soft:#ece4d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1915;--card:#27231e;--ink:#f0e9df;--mut:#a89c8e;--pri:#4fb59d;--on:#10201b;--acc:#ee8a62;--line:#3a342c;--soft:#322d26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1915;--card:#27231e;--ink:#f0e9df;--mut:#a89c8e;--pri:#4fb59d;--on:#10201b;--acc:#ee8a62;--line:#3a342c;--soft:#322d26}
+*{box-sizing:border-box}html,body{height:auto;margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:680px;margin:0 auto;padding:0 14px 92px}
+h1{font-size:26px;margin:.2em 0}h2{font-size:19px;margin:18px 0 8px}h3{font-size:16px;margin:12px 0 6px}
+small,.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.card[data-a]{cursor:pointer}
+.btn{background:var(--pri);color:var(--on);border:0;border-radius:12px;padding:12px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer;width:100%;margin:6px 0}
+.btn.s{width:auto;padding:7px 12px;font-size:13px;margin:0}.btn.o{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.d{background:var(--acc);color:#fff}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:4px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stat{text-align:center;padding:10px 4px}.stat b{font-size:26px;display:block;color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 13px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}.chip.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.badge{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--soft);font-weight:600}.badge.new{background:var(--acc);color:#fff}.badge.work{background:var(--pri);color:var(--on)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px}td.r,th.r{text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px 9px;font:inherit;font-size:11px;cursor:pointer}nav button span{display:block;font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:8px}
+.auth{padding-top:8vh}.logo{font-size:54px}.note{font-size:12px;color:var(--mut);text-align:center}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:14px 0 4px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:600 14px inherit;font-family:inherit;color:var(--mut);cursor:pointer}.seg button.on{background:var(--card);color:var(--pri)}
+.wm{font-weight:800;letter-spacing:-.3px}.wm b{background:var(--acc);color:#fff;border-radius:7px;padding:0 7px;margin-left:5px;font-size:.78em;letter-spacing:0}.logo{display:flex;justify-content:center}h1.wm{text-align:center;font-size:30px}
+.cs{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.cat{min-width:150px;max-width:150px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.cat svg{width:100%;height:auto}.cat b{font-size:13px}.pr{color:var(--pri)}
+.cat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.ph{width:100%;border-radius:10px;display:block}.tg{display:inline-block;font-size:11px;padding:2px 8px;border-radius:9px;background:var(--soft);margin:2px 2px 0 0}.tg.ok{background:var(--pri);color:var(--on)}.tg.no{background:var(--acc);color:#fff}
+.cat.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}.chips.w{flex-wrap:wrap}.sw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.sw1{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw1.on{outline:3px solid var(--pri);outline-offset:2px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9;overflow:auto;padding:12px}#modal.on{display:block}#modal .card{max-width:640px;margin:0 auto 60px}
+.ok{text-decoration:line-through;color:var(--mut)}.warn{background:var(--soft);border-left:4px solid var(--acc);padding:8px 10px;border-radius:8px;font-size:14px;margin:8px 0}
+canvas{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pre{white-space:pre-wrap;font-size:15px}img.pv{max-width:100%;max-height:220px;border-radius:10px}
+</style></head><body>
+<div id="app"></div><div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IMG_B='ЛОГО_БАННЕР',IMG_E='ЛОГО_ЗНАЧОК';
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const td=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const TP={chair:{n:'Кресло',w:90,d:85,h:90,sh:42,ar:1,bk:1,hr:[5,6,5]},sofa:{n:'Прямой диван',w:200,d:90,h:90,sh:42,ar:1,bk:1,hr:[10,12,10]},corner:{n:'Угловой диван',w:280,d:95,h:90,sh:42,ar:1,bk:1,w2:200,hr:[16,20,16]},chaise:{n:'Диван с шезлонгом',w:240,d:95,h:90,sh:42,ar:1,bk:1,w2:160,hr:[12,15,12]},pouf:{n:'Пуф',w:50,d:50,h:42,sh:42,ar:0,bk:0,hr:[2,2,2]}};
+const PL={none:['Гладкая ткань',0],pile:['Ворс +12%',.12],pat:['Рисунок +22%',.22],big:['Крупный рисунок +28%',.28]};
+const ST={new:'Новый',work:'В работе',ready:'Готов',issued:'Выдан'},NX={new:'work',work:'ready',ready:'issued'};
+const PR={cur:'₸',brus:450,ply:13000,foam:80000,bat:900,fab:5000,spun:250,fast:2000,glue:2500,zip:1000,legs:3500,mech:25000,pip:250,rate:2500,margin:40,reserve:10,loss:20};
+const LB={cur:'Валюта',brus:'Брус, за пог. м',ply:'Фанера, за лист',foam:'Поролон, за м³',bat:'Ватин, за м²',fab:'Ткань по умолчанию, за пог. м',spun:'Спанбонд, за м²',fast:'Крепёж (комплект)',glue:'Клей',zip:'Молния',legs:'Ножки (комплект)',mech:'Механизм',pip:'Кант, за пог. м',rate:'Час работы',margin:'Наценка, %',reserve:'Запас ткани, %',loss:'Потери на раскладку, %'};
+let S={u:LS.get('mf_s',null),tab:'home',sub:'cost',role:'frame',oid:null,f:'all',ot:'list',mode:'reg',err:'',ai:{t:'sofa',m:'',w2:'',foam:false,w:'',d:'',h:'',n:'',img:null,file:null,txt:'',ang:35,busy:0}},D;
+const P=()=>({...PR,...D.prices});
+function load(){D=LS.get('mf_d_'+S.u,null)||{orders:[],plan:[],bought:{},manual:[],prices:{}};if(!D.kz){D.prices={};D.kz=1;sv()}}
+const sv=()=>LS.set('mf_d_'+S.u,D);
+if(S.u)load();
+
+/* ---------- расчётный движок ---------- */
+function cut(items,L=300){const p=[];items.forEach(([n,l,q])=>{for(let i=0;i<q;i++)p.push([n,Math.round(l)])});p.sort((a,b)=>b[1]-a[1]);const bars=[];p.forEach(x=>{let b=bars.find(b=>b.s+x[1]+1<=L);if(!b){b={s:0,p:[]};bars.push(b)}b.s+=x[1]+1;b.p.push(x[0]+' '+x[1])});return bars}
+const MECH={'':{n:'Без механизма'},
+kn:{n:'Книжка',f:1,x:2,sl:1,note:'Сиденье поднимается и опускается вместе со спинкой. Каркас делится на сиденье и спинку на шарнирах.'},
+euro:{n:'Еврокнижка',f:1.3,x:2,sl:1,note:'Сиденье выкатывается вперёд, спинка опускается на освободившееся место. Нужно свободное место перед диваном.'},
+click:{n:'Клик-кляк',f:.8,x:1,sl:1,note:'Спинка фиксируется в нескольких положениях: сидеть, полулежать, спать. Рама спинки на шарнирах.'},
+dolph:{n:'Дельфин',f:1.6,x:3,sl:1,note:'Нижняя секция выкатывается из-под сиденья и поднимается вровень с ним. Нужна высота под сиденьем и место спереди.'},
+tiktak:{n:'Тик-так (пантограф)',f:1.4,x:2,sl:1,note:'Сиденье выдвигается вперёд, спинка опускается. Нужно место перед диваном.'},
+accord:{n:'Аккордеон',f:1.5,x:3,sl:1,note:'Три секции складываются гармошкой, нужна опорная ножка. Сиденье из трёх частей.'},
+hood:{n:'Капот (подъёмное сиденье, ящик)',f:.6,x:1,sl:0,note:'Сиденье поднимается на петлях, под ним ящик для белья. Это не спальный механизм.'},
+arm:{n:'Выдвижной подлокотник',f:.7,x:1,sl:0,note:'Подлокотник отодвигается на салазках и расширяет посадочное место. Боковину под салазки нужно усилить. Спальным местом не является.'}};
+const mkOf=o=>o.mech?(MECH[o.mech]&&o.mech!==''?o.mech:'kn'):'';
+function lay(t,w,d,w2){const T=TP[t],aw=T.ar?15:0;
+ if(t=='corner'){const LB=Math.max(w2-d-aw,20);return{aw,arms:[[0,w2-d,aw,d],[w-d,0,d,aw]],M:[{x:aw,y:w2-d,sx:w-aw,sy:d,b:'rear'},{x:w-d,y:aw,sx:d,sy:LB,b:'right'}]}}
+ if(t=='chaise')return{aw,arms:[[0,w2-d,aw,d],[w-aw,0,aw,w2]],M:[{x:aw,y:w2-d,sx:Math.max(w-2*aw-70,40),sy:d,b:'rear'},{x:w-aw-70,y:0,sx:70,sy:w2,b:0}]};
+ if(!T.ar)return{aw,arms:[],M:[{x:0,y:0,sx:w,sy:d,b:0}]};
+ return{aw,arms:[[0,0,aw,d],[w-aw,0,aw,d]],M:[{x:aw,y:0,sx:w-2*aw,sy:d,b:'rear'}]}}
+function calc(o){
+ const T=TP[o.t],p=P(),w=+o.w,d=+o.d,h=+o.h,sh=T.sh,w2=+o.w2||T.w2||0,Y=lay(o.t,w,d,w2),aw=Y.aw,bh=T.bk?Math.max(h-sh,10):0,mk=mkOf(o),MK=MECH[mk],multi=Y.M.length>1;
+ const bl=m=>m.b=='rear'?m.sx:m.b=='right'?m.sy:0,fr=[];
+ Y.M.forEach((m,i)=>{const s=multi?' (модуль '+(i+1)+')':'',b=bl(m);
+  fr.push(['Обвязка сиденья, по ширине'+s,m.sx,2],['Обвязка сиденья, по глубине'+s,m.sy-8,2],['Перемычки сиденья'+s,m.sy-8,Math.max(Math.ceil(m.sx/35)-1,1)]);
+  if(b)fr.push(['Рама спинки, верх и низ'+s,b,2],['Стойки спинки'+s,bh+12,2+Math.floor(b/60)])});
+ Y.arms.forEach((r,i)=>{const L=Math.max(r[2],r[3]);fr.push(['Подлокотник '+(i+1)+', горизонтали',L-8,2],['Подлокотник '+(i+1)+', стойки',sh+8,2])});
+ if(mk){const m0=Y.M[0];fr.push(['Усиление под механизм',m0.sx,2]);if(MK.x)fr.push(['Поперечины механизма',m0.sy-8,MK.x])}
+ fr.push(['Бруски под ножки',12,4*Y.M.length]);
+ fr.forEach(f=>f[1]=Math.round(f[1]));
+ const bars=cut(fr),brusM=fr.reduce((s,f)=>s+f[1]*f[2],0)/100;
+ const plyA=(Y.arms.reduce((s,r)=>s+Math.max(r[2],r[3])*(sh+10),0)+Y.M.reduce((s,m)=>s+bl(m)*bh+(o.t=='pouf'?m.sx*m.sy:0),0))/1e4,sheets=plyA?Math.max(1,Math.ceil(plyA*1.2/2.25)):0;
+ const fo=[];Y.M.forEach((m,i)=>{const s=multi?' '+(i+1):'';fo.push(['Сиденье'+s,i==0&&MK.sl?'HR 3542':'ST 3038',100,m.sx*m.sy/1e4]);if(bl(m))fo.push(['Спинка'+s,'ST 2536',80,bl(m)*bh/1e4])});
+ if(Y.arms.length)fo.push(['Подлокотники ('+Y.arms.length+' шт)','ST 2536',50,Y.arms.reduce((s,r)=>s+Math.max(r[2],r[3])*(aw+30),0)/1e4]);
+ const fm={};fo.forEach(f=>fm[f[1]]=(fm[f[1]]||0)+f[3]*f[2]/1000);
+ const bat=Math.ceil(fo.reduce((s,f)=>s+f[3],0)*1.1*10)/10;
+ let fp=[];
+ if(o.t=='pouf')fp=[['Верх',w,d,1],['Боковая лента',2*(w+d),h,1]];
+ else{Y.M.forEach((m,i)=>{const s=multi?' (модуль '+(i+1)+')':'',b=bl(m),fl=m.b=='right'?m.sy:m.sx;fp.push(['Сиденье, верх'+s,m.sx,m.sy,1],['Лента сиденья'+s,fl,20,1],['Царга / фронт'+s,fl,30,1]);if(b)fp.push(['Спинка, внутр.'+s,b,bh,1],['Спинка, наружн.'+s,b,bh+10,1],['Верх спинки'+s,b,25,1])});
+  Y.arms.forEach((r,i)=>{const L=Math.max(r[2],r[3]),n=' '+(i+1);fp.push(['Подлокотник'+n+', внутр.',L,35,1],['Подлокотник'+n+', наруж.',L,sh+18,1],['Подлокотник'+n+', верх',L,aw+10,1],['Подлокотник'+n+', фронт',aw+10,sh+18,1])})}
+ const al=4,area=fp.reduce((s,f)=>s+(f[1]+al)*(f[2]+al)*f[3],0),rw=+o.rw||140;
+ const waste=PL[o.pl||'none'][1]+p.reserve/100,fab=Math.ceil(area/rw/100/(1-p.loss/100)*(1+waste)*10)/10;
+ const pip=Math.ceil(Y.M.reduce((s,m)=>s+2*(m.sx+m.sy)+2*bl(m),0)/100*1.1),spun=Math.ceil(Y.M.reduce((s,m)=>s+m.sx*m.sy,0)/1e4*1.1*10)/10,fprice=+o.fp||p.fab;
+ const mats=[{n:'Брус 40×50, 3 м',q:bars.length,u:'шт',c:bars.length*3*p.brus}];
+ if(sheets)mats.push({n:'Фанера 15 мм, 1,5×1,5 м',q:sheets,u:'лист',c:sheets*p.ply});
+ Object.keys(fm).forEach(k=>mats.push({n:'Поролон '+k,q:Math.ceil(fm[k]*100)/100,u:'м³',c:fm[k]*p.foam}));
+ mats.push({n:'Ватин-прокладка (не менее 3 мм)',q:bat,u:'м²',c:bat*p.bat},{n:'Ткань обивочная, рулон '+rw+' см',q:fab,u:'пог. м',c:fab*fprice},{n:'Кант (бейка)',q:pip,u:'пог. м',c:pip*p.pip},{n:'Спанбонд (пыльник)',q:spun,u:'м²',c:spun*p.spun},{n:'Крепёж: саморезы, скобы',q:1,u:'компл.',c:p.fast},{n:'Клей',q:1,u:'бал.',c:p.glue},{n:'Молния',q:1,u:'шт',c:p.zip},{n:'Ножки',q:Y.M.length,u:'компл.',c:p.legs*Y.M.length});
+ if(mk)mats.push({n:'Механизм: '+MK.n+' (по паспорту)',q:1,u:'шт',c:p.mech*MK.f});
+ const f=Math.max(.5,w/T.w),hr=T.hr.map(x=>Math.round(x*f*2)/2),matC=mats.reduce((s,m)=>s+m.c,0),labC=hr.reduce((a,b)=>a+b,0)*p.rate,cost=matC+labC;
+ return{fr,bars,brusM,plyA,sheets,fo,fm,fp,area,rw,fab,waste,pip,mats,hr,matC,labC,cost,price:cost*(1+p.margin/100),bat,mk,MK}}
+
+/* ---------- вход и регистрация ---------- */
+const normPh=v=>{let d=String(v).replace(/\D/g,'');if(d.length==11&&d[0]=='8')d='7'+d.slice(1);if(d.length==10)d='7'+d;return d.length>=11&&d.length<=15?'+'+d:null};
+async function hash(pw,ph){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ph+':'+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(ph+':'+pw)))}}
+async function auth(){
+ const ph=normPh($('#ph').value),pw=$('#pw').value,users=LS.get('mf_users',{});
+ if(!ph)return er('Введите номер телефона полностью, например +7 700 123 45 67');
+ if(pw.length<8)return er('Пароль должен быть не короче 8 символов');
+ const hs=await hash(pw,ph);
+ if(S.mode=='reg'){if(pw!==$('#pw2').value)return er('Пароли не совпадают');if(users[ph])return er('Этот номер уже зарегистрирован. Перейдите на «Вход»');users[ph]=hs;LS.set('mf_users',users)}
+ else if(users[ph]!==hs)return er('Неверный номер или пароль');
+ S.u=ph;LS.set('mf_s',ph);load();S.tab='home';S.err='';render()}
+function er(m){S.err=m;const e=$('#err');if(e)e.textContent=m}
+function authv(){const r=S.mode=='reg';return`<div class="auth"><div class="logo"><img src="${IMG_B}" alt="SoftMebel" style="width:100%;max-width:400px;border-radius:18px"></div><h1 class="wm" style="font-size:22px">SoftMebel<b>AI</b></h1><p class="mut">Расчёты, наряды и ИИ-помощник для мастеров мягкой мебели</p>
+<div class="seg"><button data-a="am" data-v="reg" class="${r?'on':''}">Регистрация</button><button data-a="am" data-v="login" class="${r?'':'on'}">Вход</button></div>
+<label>Номер телефона<input id="ph" type="tel" inputmode="tel" placeholder="+7 700 123 45 67" autocomplete="tel"></label>
+<label>Пароль (не менее 8 символов)<input id="pw" type="password" autocomplete="${r?'new-password':'current-password'}"></label>
+${r?'<label>Повторите пароль<input id="pw2" type="password" autocomplete="new-password"></label>':''}
+<div id="err" class="err">${esc(S.err)}</div><button class="btn" data-a="auth">${r?'Создать аккаунт':'Войти'}</button>
+<p class="note">Демо-версия: аккаунт и заказы хранятся только в этом браузере. Для настоящего приложения нужен сервер.</p></div>`}
+
+/* ---------- каркас приложения ---------- */
+const TABS=[['home','🏠','Главная'],['orders','📋','Заказы'],['calc','🧮','Расчёты'],['shop','🔧','Цех'],['ai','✨','ИИ']];
+function shell(){const v={home,orders,calc:calcv,shop,ai:aiv}[S.tab]();
+ return`<div class="top"><div style="display:flex;gap:10px;align-items:center"><img src="${IMG_E}" alt="SoftMebel" style="height:38px;border-radius:8px"><div><span class="wm">SoftMebel<b>AI</b></span><br><small>${esc(S.u)}</small></div></div><button class="btn s o" data-a="out">Выйти</button></div>${v}
+<nav>${TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${S.tab==t[0]?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>`}
+function render(){$('#app').innerHTML=S.u?shell():authv();if(S.u&&S.tab=='ai')draw()}
+const dueTxt=o=>!o.due?'срок не указан':o.due<td()?'⚠ просрочен '+o.due:o.due==td()?'⚠ срок сегодня':'срок '+o.due;
+const oc=o=>`<div class="card" data-a="ord" data-id="${o.id}"><div class="row"><b>${esc(o.c||'Без имени')}</b><span class="badge ${o.s}">${ST[o.s]}</span></div><small>${TP[o.t].n} ${o.w}×${o.d}×${o.h} см · ${dueTxt(o)}</small>${NX[o.s]?`<div style="margin-top:8px"><button class="btn s o" data-a="adv" data-id="${o.id}">→ ${ST[NX[o.s]]}</button></div>`:''}</div>`;
+
+/* ---------- Главная ---------- */
+function home(){const O=D.orders,t=td(),act=O.filter(o=>o.s=='new'||o.s=='work').sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),pl=D.plan.filter(x=>x.t==t);
+ return`<h2>Добрый день!</h2><div class="g3"><div class="card stat"><b>${O.filter(o=>o.s=='new').length}</b><small>новых</small></div><div class="card stat"><b>${O.filter(o=>o.s=='work').length}</b><small>в работе</small></div><div class="card stat"><b>${O.filter(o=>o.s=='ready').length}</b><small>готовы</small></div></div>
+<button class="btn" data-a="new">＋ Новый заказ</button>
+<h2>План на сегодня</h2><div class="card">${pl.map(x=>`<div class="row" style="padding:5px 0"><span class="${x.d?'ok':''}" data-a="tp" data-id="${x.id}" style="cursor:pointer;flex:1">${x.d?'☑':'☐'} ${esc(x.x)}</span><button class="btn s o" data-a="dp" data-id="${x.id}">✕</button></div>`).join('')||'<small>Пока пусто. Запишите, что нужно сделать сегодня.</small>'}
+<div class="row" style="margin-top:8px"><input id="pl" placeholder="Например: купить поролон ST 3038" style="margin:0"><button class="btn s" data-a="ap">＋</button></div></div>
+<h2>Ближайшие заказы</h2>${act.map(oc).join('')||'<div class="card"><small>Заказов в работе нет. Создайте первый.</small></div>'}`}
+
+/* ---------- Заказы ---------- */
+const PH={oscar:'ФОТО_ОСКАР',tahta:'ФОТО_ТАХТА',chester:'ФОТО_ЧЕСТЕР'};
+const CAT=[
+{id:'oscar',n:'Оскар',ph:'oscar',tg:[['Угловой: нет','no'],['Механизм: выдвижной подлокотник','ok']],nt:'Механизм в подлокотнике: его отодвигают, и посадочное место расширяется. Угловым не бывает.',shapes:[{k:'sofa',l:'Прямой',w:350,d:110,h:80}],mechs:[{k:'arm',l:'Выдвижной подлокотник'}],fixS:'Угловым не бывает',fixM:'Механизм встроен в подлокотник'},
+{id:'tahta',n:'Тахта',ph:'tahta',tg:[['С оттоманкой','ok'],['Механизм: пантограф','ok'],['От 3 м','']],nt:'Оттоманка с одной из сторон, механизм пантограф. Делается от 3 метров.',shapes:[{k:'chaise',l:'С оттоманкой',w:300,d:95,h:85,w2:160}],mechs:[{k:'tiktak',l:'Пантограф'}],fixS:'Всегда с оттоманкой',fixM:'Механизм пантограф'},
+{id:'chester',n:'Честер',ph:'chester',tg:[['Прямой или угловой','ok'],['Механизм: дельфин или без','ok']],nt:'Бывает прямым и угловым, с механизмом дельфин и без механизма.',shapes:[{k:'sofa',l:'Прямой',w:250,d:95,h:80},{k:'corner',l:'Угловой',w:300,d:95,h:80,w2:200}],mechs:[{k:'',l:'Без механизма'},{k:'dolph',l:'Дельфин'}]}];
+const FB=[{k:'chenille',n:'Шенилл',f:1,pl:'none'},{k:'velour',n:'Велюр',f:1.2,pl:'pile'},{k:'rogozhka',n:'Рогожка',f:.9,pl:'none'},{k:'jacquard',n:'Жаккард',f:1.3,pl:'pat'},{k:'micro',n:'Микрофибра',f:.8,pl:'none'},{k:'eco',n:'Экокожа',f:1.4,pl:'none'}];
+const COL=[{n:'Молочный',h:'#efe6d6'},{n:'Бежевый',h:'#cdb592'},{n:'Серый',h:'#8d939b'},{n:'Графит',h:'#4a4d52'},{n:'Коричневый',h:'#7a5238'},{n:'Терракота',h:'#b5603f'},{n:'Горчичный',h:'#c79a2e'},{n:'Пыльная роза',h:'#c99a98'},{n:'Изумрудный',h:'#2f6b57'},{n:'Синий',h:'#3f5f8f'}];
+const tgs=x=>x.tg.map(g=>`<span class="tg ${g[1]}">${esc(g[0])}</span>`).join(' ');
+const catCard=x=>`<div class="cat" data-a="fc" data-id="${x.id}"><img src="${PH[x.ph]}" alt="${esc(x.n)}"><b>${esc(x.n)}</b></div>`;
+const catRow=()=>`<h3>1. Выберите диван</h3><div class="cs">${CAT.map(catCard).join('')}</div><div id="cfg"></div>`;
+function cfgHtml(){const c=S.cf;if(!c)return'<small>Нажмите на диван, потом выберите форму, механизм, ткань и цвет.</small>';const x=CAT.find(y=>y.id==c.id),fb=FB.find(f=>f.k==c.fab);
+ const ch=(a,it,sel)=>it.map(i=>`<button type="button" class="chip ${sel==i.k?'on':''}" data-a="${a}" data-v="${i.k}">${esc(i.l||i.n)}</button>`).join('');
+ return`<div class="card" style="background:var(--soft)"><b>${esc(x.n)}</b> <small>${esc(x.nt)}</small>
+<h3>2. Форма дивана</h3><div class="chips w">${ch('cshape',x.shapes,c.shape)}</div>${x.fixS?`<small>${esc(x.fixS)}</small>`:''}
+<h3>3. Механизм</h3><div class="chips w">${ch('cmech',x.mechs,c.mech)}</div>${x.fixM?`<small>${esc(x.fixM)}</small>`:''}
+<h3>4. Ткань</h3><div class="chips w">${ch('cfab',FB,c.fab)}</div>
+<h3>5. Цвет: ${esc(COL[c.col].n)}</h3><div class="sw">${COL.map((o,i)=>`<button type="button" class="sw1 ${c.col==i?'on':''}" data-a="ccol" data-v="${i}" style="background:${o.h}" title="${esc(o.n)}" aria-label="${esc(o.n)}"></button>`).join('')}</div>
+<p class="warn" style="margin-bottom:0">Выбрано: ${esc(x.n)} · ${esc(x.shapes.find(s=>s.k==c.shape).l)} · ${esc(c.mech?MECH[c.mech].n:'без механизма')} · ${esc(fb.n)}, ${esc(COL[c.col].n)}</p></div>`}
+function applyCfg(){const c=S.cf,x=CAT.find(y=>y.id==c.id),sp=x.shapes.find(s=>s.k==c.shape)||x.shapes[0],fb=FB.find(f=>f.k==c.fab),cl=COL[c.col];
+ const st=(k,z)=>{const e=$('#o_'+k);if(e)e.value=z==null?'':z};
+ st('t',sp.k);st('w',sp.w);st('d',sp.d);st('h',sp.h);st('w2',sp.w2||'');st('mech',c.mech);st('f',fb.n+', '+cl.n);st('fp',Math.round(P().fab*fb.f));st('pl',fb.pl);
+ st('n','Каталог: '+x.n+', '+sp.l+', '+(c.mech?MECH[c.mech].n:'без механизма')+', '+fb.n+', '+cl.n);
+ const g=$('#cfg');if(g)g.innerHTML=cfgHtml()}
+function pickCat(id){const x=CAT.find(y=>y.id==id);if(!x)return;S.cf={id,shape:x.shapes[0].k,mech:x.mechs[0].k,fab:'chenille',col:2};document.querySelectorAll('.cat').forEach(e=>e.classList.toggle('sel',e.dataset.id==id));applyCfg()}function orders(){const fl=S.f,L=D.orders.filter(o=>fl=='all'||o.s==fl).sort((a,b)=>b.id-a.id);
+ const seg=`<div class="seg"><button data-a="ot" data-v="list" class="${S.ot=='list'?'on':''}">Заказы</button><button data-a="ot" data-v="cat" class="${S.ot=='cat'?'on':''}">Каталог</button></div>`;
+ if(S.ot=='cat')return`<h2>Каталог диванов</h2>${seg}<p class="mut">Выберите диван, потом форму, механизм, ткань и цвет.</p>${CAT.map(x=>`<div class="card"><img class="ph" src="${PH[x.ph]}" alt="${esc(x.n)}"><h3 style="margin:8px 0">${esc(x.n)}</h3><button class="btn s" data-a="nc" data-id="${x.id}">Выбрать и создать заказ</button></div>`).join('')}<small>Размеры в заказе стартовые: замените их на размеры клиента.</small>`;
+ return`<h2>Все заказы</h2>${seg}<div class="chips">${[['all','Все'],['new','Новые'],['work','В работе'],['ready','Готовы'],['issued','Выданы']].map(c=>`<button class="chip ${fl==c[0]?'on':''}" data-a="f" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>
+<button class="btn" data-a="new">＋ Новый заказ</button>${L.map(oc).join('')||'<div class="card"><small>В этом разделе заказов нет.</small></div>'}`}
+function openM(id,pre){const o=id?D.orders.find(x=>x.id==id):{t:'sofa',w:200,d:90,h:90,rw:140,pl:'none',s:'new',mech:0,...(pre||{})};S.m=id||0;S.cf=null;
+ const sel=(k,m,v)=>`<select id="o_${k}">${Object.keys(m).map(x=>`<option value="${x}" ${x==v?'selected':''}>${esc(Array.isArray(m[x])?m[x][0]:m[x].n||m[x])}</option>`).join('')}</select>`;
+ const c=o.id?calc(o):null;
+ $('#modal').innerHTML=`<div class="card"><h2>${id?'Заказ':'Новый заказ'}</h2>${id?'':catRow()}
+<label>Клиент<input id="o_c" value="${esc(o.c)}"></label><label>Телефон клиента<input id="o_p" type="tel" value="${esc(o.p)}"></label>
+<label>Изделие${sel('t',TP,o.t)}</label><div class="g3"><label>Ширина, см<input id="o_w" type="number" value="${o.w}"></label><label>Глубина, см<input id="o_d" type="number" value="${o.d}"></label><label>Высота, см<input id="o_h" type="number" value="${o.h}"></label></div>
+<div class="g2"><label>Ширина рулона, см<input id="o_rw" type="number" value="${o.rw}"></label><label>Цена ткани за пог. м<input id="o_fp" type="number" value="${esc(o.fp)}" placeholder="${P().fab}"></label></div>
+<label>Ткань (название, партия)<input id="o_f" value="${esc(o.f)}"></label><label>Ворс / рисунок${sel('pl',PL,o.pl)}</label>
+<label>Механизм трансформации<select id="o_mech">${Object.keys(MECH).map(k=>`<option value="${k}" ${k==mkOf(o)?'selected':''}>${MECH[k].n}</option>`).join('')}</select></label><label>Второе плечо или шезлонг, см (для углового и шезлонга)<input id="o_w2" type="number" value="${esc(o.w2)}"></label>
+<div class="g2"><label>Срок сдачи<input id="o_due" type="date" value="${esc(o.due)}"></label><label>Цена клиенту<input id="o_price" type="number" value="${esc(o.price)}" placeholder="${c?Math.round(c.price):'авто'}"></label></div>
+<label>Статус${sel('s',ST,o.s)}</label><label>Заметки<textarea id="o_n" rows="2">${esc(o.n)}</textarea></label>
+${c?`<div class="warn">Себестоимость по расчёту: <b>${fmt(c.cost)} ${esc(P().cur)}</b>. Рекомендуемая цена с наценкой ${P().margin}%: <b>${fmt(c.price)} ${esc(P().cur)}</b>.</div>`:''}
+<button class="btn" data-a="so">Сохранить</button><button class="btn o" data-a="close">Отмена</button>${id?'<button class="btn d" data-a="do">Удалить заказ</button>':''}</div>`;$('#modal').classList.add('on');if(!id&&pre&&pre.cat)pickCat(pre.cat)}
+function saveO(){const g=k=>$('#o_'+k).value,o={c:g('c').trim(),p:g('p'),t:g('t'),w:+g('w')||0,d:+g('d')||0,h:+g('h')||0,rw:+g('rw')||140,fp:g('fp'),f:g('f'),pl:g('pl'),mech:$('#o_mech').value,w2:g('w2'),due:g('due'),price:g('price'),s:g('s'),n:g('n')};
+ if(!o.c||o.w<20||o.d<20||o.h<10){alert('Укажите клиента и размеры в сантиметрах');return}
+ if(S.m){Object.assign(D.orders.find(x=>x.id==S.m),o)}else{o.id=Date.now();o.done={};D.orders.push(o)}sv();$('#modal').classList.remove('on');render()}
+
+/* ---------- Расчёты, затраты и закупки ---------- */
+function purch(){const m={};D.orders.filter(o=>o.s=='new'||o.s=='work').forEach(o=>calc(o).mats.forEach(x=>{const k=x.n+'|'+x.u;m[k]=m[k]||{n:x.n,u:x.u,q:0};m[k].q+=x.q}));return Object.values(m).map(x=>({...x,q:Math.round(x.q*100)/100,k:x.n,man:0})).concat(D.manual.map(x=>({...x,k:'m'+x.id,man:1,q:x.q})))}
+function calcv(){const sub=S.sub,cur=esc(P().cur);
+ const tabs=`<div class="seg">${[['cost','Затраты'],['buy','Закупки'],['price','Цены']].map(s=>`<button data-a="sub" data-v="${s[0]}" class="${sub==s[0]?'on':''}">${s[1]}</button>`).join('')}</div>`;
+ if(sub=='cost'){const O=D.orders;if(!O.length)return`<h2>Расчёты</h2>${tabs}<div class="card"><small>Создайте заказ — расчёт появится автоматически.</small></div>`;
+  const o=O.find(x=>x.id==S.oid)||O[O.length-1],c=calc(o);
+  return`<h2>Затраты по заказу</h2>${tabs}<select data-a="pick">${O.map(x=>`<option value="${x.id}" ${x.id==o.id?'selected':''}>${esc(x.c)} · ${TP[x.t].n}</option>`).join('')}</select>
+<div class="card"><table><tr><th>Материал</th><th class="r">Кол-во</th><th class="r">Сумма</th></tr>${c.mats.map(m=>`<tr><td>${esc(m.n)}</td><td class="r">${m.q} ${m.u}</td><td class="r">${fmt(m.c)}</td></tr>`).join('')}
+<tr><td><b>Материалы</b></td><td></td><td class="r"><b>${fmt(c.matC)}</b></td></tr><tr><td>Работа (${c.hr.reduce((a,b)=>a+b,0)} ч)</td><td></td><td class="r">${fmt(c.labC)}</td></tr>
+<tr><td><b>Себестоимость</b></td><td></td><td class="r"><b>${fmt(c.cost)} ${cur}</b></td></tr><tr><td>Цена с наценкой ${P().margin}%</td><td></td><td class="r">${fmt(c.price)} ${cur}</td></tr></table></div>
+<div class="warn">Это расчёт по типовым правилам и стартовым ценам. Подставьте свои цены на вкладке «Цены» и сверяйте с фактом после каждого заказа.</div>`}
+ if(sub=='buy'){const L=purch();
+  return`<h2>Список закупок</h2>${tabs}<div class="card">${L.map(x=>`<div class="row" style="padding:6px 0"><span data-a="by" data-k="${esc(x.k)}" style="cursor:pointer;flex:1" class="${D.bought[x.k]?'ok':''}">${D.bought[x.k]?'☑':'☐'} ${esc(x.n)} — <b>${x.q} ${esc(x.u)}</b></span>${x.man?`<button class="btn s o" data-a="dm" data-id="${x.k.slice(1)}">✕</button>`:''}</div>`).join('')||'<small>Список пуст: появится из заказов «Новые» и «В работе».</small>'}</div>
+<div class="row"><input id="mn" placeholder="Добавить своё: например, скобы 10 мм" style="margin:0"><button class="btn s" data-a="am2">＋</button></div>
+<button class="btn o" data-a="cp">Скопировать список</button><small>Список собран из всех заказов в статусах «Новые» и «В работе».</small>`}
+ return`<h2>Мои цены и правила</h2>${tabs}<div class="card">${Object.keys(LB).map(k=>`<label>${LB[k]}<input data-k="pr.${k}" value="${esc(P()[k])}"></label>`).join('')}</div><small>Стартовые цены в тенге ориентировочные: замените на свои. Они сохраняются на этом устройстве.</small>`}
+
+/* ---------- Цех: окна по ролям ---------- */
+function shop(){const A=D.orders.filter(o=>o.s!='issued');if(!A.length)return`<h2>Цех</h2><div class="card"><small>Нет активных заказов. Создайте заказ — наряды для каркасщика, швеи и обивщика сформируются сами.</small></div>`;
+ const o=A.find(x=>x.id==S.oid)||A[0],c=calc(o),r=S.role,dn=(o.done||{})[r];
+ const R=[['frame','Каркасщик'],['sew','Швея'],['uph','Обивщик']];
+ let b='';
+ if(r=='frame')b=`<h3>Детали из бруса 40×50 (${c.hr[0]} ч)</h3><table><tr><th>Деталь</th><th class="r">Длина, см</th><th class="r">Шт</th></tr>${c.fr.map(f=>`<tr><td>${f[0]}</td><td class="r">${f[1]}</td><td class="r">${f[2]}</td></tr>`).join('')}</table>
+<h3>Карта раскроя: бруски по 3 м</h3>${c.bars.map((x,i)=>`<div class="card" style="margin:4px 0;padding:8px 10px"><b>№${i+1}</b> <small>(${x.s-x.p.length} см из 300)</small><br>${x.p.map(esc).join(' · ')}</div>`).join('')}
+${c.sheets?`<h3>Фанера 15 мм</h3><p>${c.sheets} лист(а) 1,5×1,5 м: боковины подлокотников, задняя панель, накладки.</p>`:''}
+<div class="warn">Брус камерной сушки, без сучков в силовых узлах. Соединения: клей + саморезы. ${c.mk?'Механизм «'+c.MK.n+'»: каркас делайте по его паспорту. ':'Усиления под механизм ставьте по паспорту. '}</div>`;
+ if(r=='sew')b=`<h3>Детали чехла (${c.hr[1]} ч)</h3><table><tr><th>Деталь</th><th class="r">С припуском, см</th><th class="r">Шт</th></tr>${c.fp.map(f=>`<tr><td>${f[0]}</td><td class="r">${Math.round(f[1]+4)}×${Math.round(f[2]+4)}</td><td class="r">${f[3]}</td></tr>`).join('')}</table>
+<p>Ткань: <b>${c.fab} пог. м</b> при рулоне ${c.rw} см (${esc(PL[o.pl||'none'][0])}). Кант: ${c.pip} м. Молния: 1 шт.</p>
+<div class="warn">Припуск 2 см на сторону уже включён. ${o.pl=='pile'?'Ворс: все детали кроить в одну сторону. ':''}${o.pl&&o.pl!='none'&&o.pl!='pile'?'Рисунок: привязка по центру и сдвиг по раппорту. ':''}Ткань из одной партии: ${esc(o.f||'партия не указана')}.</div>`;
+ if(r=='uph')b=`<h3>Слои снизу вверх (${c.hr[2]} ч)</h3><table><tr><th>Зона</th><th>Поролон</th><th class="r">Толщина</th></tr>${c.fo.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td class="r">${f[2]} мм</td></tr>`).join('')}</table>
+<ol><li>Основание: эластичные ремни или «змейка» по шаблону мастерской.</li><li>Поролон по таблице выше, края подрезать на скос.</li><li>Прокладочный слой: ватин не менее 3 мм (${c.bat} м²).</li><li>Чехол, скобы с шагом 3–4 см, спанбонд снизу, ножки.</li></ol>
+<div class="warn">Для спального места плотность поролона от 35 кг/м³; для сиденья от 30. ${c.mk?'Механизм «'+c.MK.n+'»: '+c.MK.note+' Вырезы в поролоне по паспорту.':''}</div>`;
+ return`<h2>Цех</h2><select data-a="pickf">${A.map(x=>`<option value="${x.id}" ${x.id==o.id?'selected':''}>${esc(x.c)} · ${TP[x.t].n} ${x.w}×${x.d}×${x.h}</option>`).join('')}</select>
+<div class="seg">${R.map(x=>`<button data-a="role" data-v="${x[0]}" class="${r==x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+<div class="card">${b}${o.n?`<small>Заметка: ${esc(o.n)}</small>`:''}</div><button class="btn ${dn?'o':''}" data-a="done">${dn?'✓ Моя часть готова (отменить)':'Отметить: моя часть готова'}</button>`}/* ---------- ИИ по фото и 3D-каркас ---------- */
+function aiv(){const a=S.ai,T=TP[a.t],ok=+a.w&&+a.d&&+a.h,MK=MECH[a.m]||MECH[''];
+ const c=ok?calc({t:a.t,w:+a.w,d:+a.d,h:+a.h,w2:+a.w2||0,rw:140,pl:'none',mech:a.m}):null;
+ return`<h2>ИИ-помощник по фото</h2><p class="mut">Сфотографируйте мебель, впишите точные размеры и выберите механизм: получите схему каркаса, марки поролона и советы.</p>
+<div class="card"><label>Тип изделия<select data-k="ai.t" data-r="1">${Object.keys(TP).map(k=>`<option value="${k}" ${k==a.t?'selected':''}>${TP[k].n}</option>`).join('')}</select></label>
+<div class="g3"><label>Ширина, см<input data-k="ai.w" type="number" value="${esc(a.w)}"></label><label>Глубина, см<input data-k="ai.d" type="number" value="${esc(a.d)}"></label><label>Высота, см<input data-k="ai.h" type="number" value="${esc(a.h)}"></label></div>
+${T.w2?`<label>${a.t=='corner'?'Длина второго плеча, см':'Длина шезлонга, см'}<input data-k="ai.w2" type="number" value="${esc(a.w2)}" placeholder="${T.w2}"></label>`:''}
+<label>Механизм трансформации<select data-k="ai.m" data-r="1">${Object.keys(MECH).map(k=>`<option value="${k}" ${k==a.m?'selected':''}>${MECH[k].n}</option>`).join('')}</select></label>${a.m?`<div class="warn">${esc(MK.note)} Размеры каркаса под механизм берите из его паспорта.</div>`:''}
+<label>Фото мебели<input id="fi" type="file" accept="image/*"></label>${a.img?`<p><img class="pv" src="${a.img}" alt="Фото"></p>`:''}
+<label>Что важно знать ИИ<textarea data-k="ai.n" rows="2" placeholder="Капитоне, пожелания клиента, особенности">${esc(a.n)}</textarea></label>
+<button class="btn" data-a="ai" ${a.busy?'disabled':''}>${a.busy?'ИИ думает…':'Разобрать по фото'}</button><small>Размеры вы вводите сами: по фото ИИ их точно не определит.</small></div>
+${a.txt?`<div class="card"><b>Ответ ИИ</b><div id="aiout" class="pre">${esc(a.txt)}</div></div>`:''}
+<h3>3D-схема каркаса${a.m?' с механизмом «'+esc(MK.n)+'»':''}</h3><canvas id="cv" width="640" height="420"></canvas><input type="range" min="0" max="360" value="${a.ang}" data-k="ai.ang" data-live="1" aria-label="Повернуть"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-k="ai.foam" ${a.foam?'checked':''} style="width:auto;margin:0"> Показать поролон</label><small>Ползунок вращает каркас. Светлое дерево: брус, бледные панели: фанера, серый: механизм, жёлтый: поролон. Схема строится по вашим размерам, а не по фото.</small>
+${c?`<h3>Что делать по типовым правилам</h3><div class="card"><table>${c.fo.map(f=>`<tr><td>Поролон: ${f[0]}</td><td class="r">${f[1]}, ${f[2]} мм</td></tr>`).join('')}<tr><td>Брус 40×50</td><td class="r">${Math.round(c.brusM*10)/10} пог. м (${c.bars.length} шт по 3 м)</td></tr><tr><td>Фанера 15 мм</td><td class="r">${c.sheets} лист</td></tr><tr><td>Ткань, рулон 140 см</td><td class="r">≈ ${c.fab} пог. м</td></tr></table></div><button class="btn o" data-a="mk">Создать заказ с этими размерами</button>`:''}`}
+function draw(){const cv=$('#cv');if(!cv)return;const a=S.ai,T=TP[a.t],w=+a.w||T.w,d=+a.d||T.d,h=+a.h||T.h,w2=+a.w2||T.w2||0,sh=T.sh,Y=lay(a.t,w,d,w2),bh=T.bk?Math.max(h-sh,10):0,th=a.ang*Math.PI/180,mk=a.m;
+ const WD='#d6a964',PW='#ecd5a6',SL='#7b8693',DK='#4b5563',FM='#f3e3a0',F=[],B=5,zt=sh-17;
+ const NR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],FS=[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],[[0,0,0],[0,0,1],[0,1,1],[0,1,0]],[[0,1,0],[0,1,1],[1,1,1],[1,1,0]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]];
+ const cub=(x,y,z,dx,dy,dz,c,al)=>FS.forEach((f,i)=>F.push({p:f.map(q=>[x+q[0]*dx,y+q[1]*dy,z+q[2]*dz]),n:NR[i],c,a:al||1}));
+ const quad=(p,c,al)=>F.push({p,n:0,c,a:al||1});
+ Y.M.forEach(m=>{const x=m.x,y=m.y,sx=m.sx,sy=m.sy;
+  [y,y+sy-B].forEach(yy=>{cub(x,yy,10,sx,B,B,WD);cub(x,yy,zt,sx,B,B,WD)});
+  [x,x+sx-B].forEach(xx=>{cub(xx,y,10,B,sy,B,WD);cub(xx,y,zt,B,sy,B,WD)});
+  [[x,y],[x+sx-B,y],[x,y+sy-B],[x+sx-B,y+sy-B]].forEach(q=>{cub(q[0],q[1],0,B,B,10,WD);cub(q[0],q[1],15,B,B,zt-15,WD)});
+  const n=Math.max(Math.ceil(sx/35)-1,1);for(let i=1;i<=n;i++)cub(x+i*sx/(n+1)-B/2,y+B,zt,B,sy-2*B,B,WD);
+  if(a.foam)cub(x+1,y+1,zt+B,sx-2,sy-2,10,FM,.9);
+  const top=sh+bh;
+  if(m.b=='rear'){const yy=y+sy-B,n2=2+Math.floor(sx/60);for(let i=0;i<n2;i++)cub(x+i*(sx-B)/(n2-1),yy,zt+B,B,B,top-zt-B,WD);cub(x,yy,top-B,sx,B,B,WD);cub(x,yy,sh+bh*.45,sx,B,B,WD);cub(x,y+sy,sh-8,sx,1.5,bh+8,PW,.55);if(a.foam)cub(x+1,yy-8,sh-2,sx-2,8,bh-6,FM,.9)}
+  if(m.b=='right'){const xx=x+sx-B,n2=2+Math.floor(sy/60);for(let i=0;i<n2;i++)cub(xx,y+i*(sy-B)/(n2-1),zt+B,B,B,top-zt-B,WD);cub(xx,y,top-B,B,sy,B,WD);cub(xx,y,sh+bh*.45,B,sy,B,WD);cub(x+sx,y,sh-8,1.5,sy,bh+8,PW,.55);if(a.foam)cub(xx-8,y+1,sh-2,8,sy-2,bh-6,FM,.9)}});
+ Y.arms.forEach(r=>{const ax=r[0],ay=r[1],lx=r[2],ly=r[3],H=sh+8;
+  cub(ax,ay,10,1.5,ly,H-10,PW,.6);cub(ax+lx-1.5,ay,10,1.5,ly,H-10,PW,.6);cub(ax,ay,10,lx,1.5,H-10,PW,.6);cub(ax,ay+ly-1.5,10,lx,1.5,H-10,PW,.6);
+  if(ly>=lx){cub(ax+1.5,ay,H-B,B,ly,B,WD);cub(ax+lx-1.5-B,ay,H-B,B,ly,B,WD)}else{cub(ax,ay+1.5,H-B,lx,B,B,WD);cub(ax,ay+ly-1.5-B,H-B,lx,B,B,WD)}
+  if(a.foam)cub(ax+1,ay+1,H,lx-2,ly-2,6,FM,.9)});
+ const m0=Y.M[0],x=m0.x+B,sx=m0.sx-2*B,y=m0.y,sy=m0.sy,zp=zt+B-3;
+ if(mk=='kn'||mk=='accord'){const n=mk=='kn'?2:3,L=(sy-2*B)/n;for(let i=0;i<n;i++)cub(x,y+B+i*L+1,zp,sx,L-2,3,SL);cub(x,y+B+L-1.5,zp+3,sx,3,3,DK);if(mk=='accord')cub(x+sx/2-1.5,y+B+2*L,0,3,3,zp,SL)}
+ else if(mk=='euro'||mk=='tiktak'){const lf=mk=='tiktak'?6:0;cub(x,y+B,zp,sx,sy-2*B,3,SL);cub(x,y-sy+12,zp+lf,sx,sy-2*B,3,SL);[x,x+sx-3].forEach(q=>cub(q,y-sy+12,zp-6,3,2*sy-12,3,DK))}
+ else if(mk=='dolph'){cub(x,y-sy+12,10,sx,sy-2*B,12,SL);cub(x,y+B,zp,sx,sy-2*B,3,SL);[x,x+sx-3].forEach(q=>cub(q,y-sy+12,22,3,2*sy-12,3,DK))}
+ else if(mk=='click'&&m0.b=='rear'){const yb=y+m0.sy-B;quad([[x,yb,sh],[x+sx,yb,sh],[x+sx,yb+bh*.75,sh+bh*.6],[x,yb+bh*.75,sh+bh*.6]],SL,.85);cub(x,yb,sh-3,sx,3,3,DK)}
+ else if(mk=='arm'){const r=Y.arms[Y.arms.length-1];if(r){[.25,.7].forEach(f=>cub(r[0]-30,r[1]+r[3]*f,zp,60,3,3,DK));cub(r[0]-30,r[1]+2,zp+3,3,r[3]-4,3,SL)}}
+ else if(mk=='hood'){const yb=y+sy-B;quad([[x,yb,zt+B],[x+sx,yb,zt+B],[x+sx,yb-sy*.35,zt+B+sy*.65],[x,yb-sy*.35,zt+B+sy*.65]],SL,.85);cub(x,y+B,12,sx,sy-2*B,3,PW,.7);cub(x,y+B,12,3,sy-2*B,zt-12,PW,.7);cub(x+sx-3,y+B,12,3,sy-2*B,zt-12,PW,.7)}
+ const E=28*Math.PI/180,cE=Math.cos(E),sE=Math.sin(E),ct=Math.cos(th),st=Math.sin(th);
+ const X0=F.flatMap(f=>f.p.map(q=>q[0])),Y0=F.flatMap(f=>f.p.map(q=>q[1])),mnx=Math.min(...X0),mxx=Math.max(...X0),mny=Math.min(...Y0),mxy=Math.max(...Y0),cx=(mnx+mxx)/2,cy=(mny+mxy)/2;
+ const pr=q=>{const u=q[0]-cx,v=q[1]-cy,V=u*st+v*ct;return[u*ct-v*st,-(q[2]*cE+V*sE),V*cE-q[2]*sE]};
+ const gnd={p:[[mnx,mny,0],[mxx,mny,0],[mxx,mxy,0],[mnx,mxy,0]],n:[0,0,1],c:'#000000',a:.12,g:1};
+ const R=[gnd].concat(F).map(f=>{let n=f.n;const p3=f.p.map(pr);let sg=1;
+  if(!n){const A=f.p[0],Bp=f.p[1],C=f.p[2],ux=Bp[0]-A[0],uy=Bp[1]-A[1],uz=Bp[2]-A[2],vx=C[0]-A[0],vy=C[1]-A[1],vz=C[2]-A[2];n=[uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx];const l=Math.hypot(n[0],n[1],n[2])||1;n=n.map(q=>q/l)}
+  const nu=n[0]*ct-n[1]*st,nv=n[0]*st+n[1]*ct,vis=-nv*cE+n[2]*sE;
+  if(f.n){if(vis<=0)return null}else if(vis<0)sg=-1;
+  const lum=sg*(nu*-.35+nv*-.55+n[2]*.76);
+  return{p:p3,d:f.g?1e9:p3.reduce((s,q)=>s+q[2],0)/p3.length,c:f.c,a:f.a,g:f.g,k:.62+.5*(lum*.5+.5)}}).filter(Boolean).sort((p,q)=>q.d-p.d);
+ const PX=R.flatMap(f=>f.p.map(q=>q[0])),PY=R.flatMap(f=>f.p.map(q=>q[1])),mx=Math.min(...PX),Mx=Math.max(...PX),my=Math.min(...PY),My=Math.max(...PY),W=cv.width,H=cv.height,sc=Math.min((W-30)/(Mx-mx||1),(H-30)/(My-my||1)),ox=(W-(Mx-mx)*sc)/2,oy=(H-(My-my)*sc)/2;
+ const shade=(hx,k)=>{const n=parseInt(hx.slice(1),16);return'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.min(255,Math.round(v*k))).join(',')+')'};
+ const X=cv.getContext('2d');X.clearRect(0,0,W,H);X.lineJoin='round';
+ R.forEach(f=>{X.beginPath();f.p.forEach((q,i)=>{const px1=(q[0]-mx)*sc+ox,py1=(q[1]-my)*sc+oy;i?X.lineTo(px1,py1):X.moveTo(px1,py1)});X.closePath();X.globalAlpha=f.a;X.fillStyle=shade(f.c,f.k);X.fill();if(!f.g){X.globalAlpha=Math.min(1,f.a+.3);X.strokeStyle='rgba(70,45,20,.55)';X.lineWidth=.8;X.stroke()}});X.globalAlpha=1}
+async function runAI(){const a=S.ai;if(!(+a.w&&+a.d&&+a.h)){a.txt='Сначала введите точные размеры: ширину, глубину и высоту в сантиметрах.';return render()}
+ a.busy=1;a.txt='';render();
+ try{const sm=await claude.use('sample');if(!sm)throw{code:'нет доступа'};
+  const q=`Ты опытный мастер по мягкой мебели и наставник новичков. Изделие: ${TP[a.t].n}. Размеры, которые ввёл мастер (см): ширина ${a.w}, глубина ${a.d}, высота ${a.h}${a.w2?', второе плечо/шезлонг '+a.w2:''}. Механизм: ${MECH[a.m||''].n}. Заметки: ${a.n||'нет'}. ${a.file?'К сообщению приложено фото изделия.':'Фото нет.'} Ответь по-русски, до 280 слов, разделами: 1) Что видно на фото (форма, спинка, подлокотники, швы, капитоне; ничего не выдумывай). 2) Каркас: материалы, сечения брусков и как каркас устроен под выбранный механизм. 3) Наполнитель: марка и толщина поролона по зонам. 4) Ткань и на что обратить внимание. 5) 2–3 вопроса, которые нужно уточнить у клиента. Размеры бери только из введённых, по фото их не оценивай. Каркас, пружины и марку поролона по фото не видно, а размеры механизма берутся из его паспорта: прямо скажи, что это типовые рекомендации, которые мастер должен подтвердить.`;
+  const op={cache:false,onText:({text})=>{a.txt=text;const e=$('#aiout');if(e)e.textContent=text}};
+  if(a.file&&(await sm.limits()).images)op.images=[a.file];
+  await sm(q,op)}catch(e){a.txt='ИИ сейчас недоступен ('+((e&&e.code)||'ошибка')+'). Ниже — расчёт по типовым правилам.'}
+ a.busy=0;render()}
+
+/* ---------- события ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName=='SELECT')return;const a=t.dataset.a,v=t.dataset.v,id=t.dataset.id;
+ if(a=='am'){S.mode=v;S.err='';render()}
+ else if(a=='auth')auth();
+ else if(a=='out'){S.u=null;LS.set('mf_s',null);render()}
+ else if(a=='tab'){S.tab=v;render();scrollTo(0,0)}
+ else if(a=='sub'){S.sub=v;render()}
+ else if(a=='f'){S.f=v;render()}
+ else if(a=='new')openM(0);
+ else if(a=='ord')openM(id);
+ else if(a=='adv'){e.stopPropagation();const o=D.orders.find(x=>x.id==id);o.s=NX[o.s];sv();render()}
+ else if(a=='close')$('#modal').classList.remove('on');
+ else if(a=='so')saveO();
+ else if(a=='do'){if(confirm('Удалить заказ?')){D.orders=D.orders.filter(x=>x.id!=S.m);sv();$('#modal').classList.remove('on');render()}}
+ else if(a=='ap'){const i=$('#pl');if(i.value.trim()){D.plan.push({id:Date.now(),x:i.value.trim(),t:td(),d:0});sv();render()}}
+ else if(a=='tp'){const p=D.plan.find(x=>x.id==id);p.d=p.d?0:1;sv();render()}
+ else if(a=='dp'){D.plan=D.plan.filter(x=>x.id!=id);sv();render()}
+ else if(a=='role'){S.role=v;render()}
+ else if(a=='done'){const o=D.orders.find(x=>x.id==(S.oid||D.orders.filter(o=>o.s!='issued')[0].id));o.done=o.done||{};o.done[S.role]=!o.done[S.role];if(o.done.frame&&o.done.sew&&o.done.uph&&o.s!='issued')o.s='ready';sv();render()}
+ else if(a=='by'){D.bought[t.dataset.k]=!D.bought[t.dataset.k];sv();render()}
+ else if(a=='am2'){const i=$('#mn');if(i.value.trim()){D.manual.push({id:Date.now(),n:i.value.trim(),q:1,u:'шт'});sv();render()}}
+ else if(a=='dm'){D.manual=D.manual.filter(x=>x.id!=id);sv();render()}
+ else if(a=='cp'){const tx=purch().map(x=>'• '+x.n+' — '+x.q+' '+x.u).join('\n');try{await navigator.clipboard.writeText(tx);t.textContent='Скопировано ✓'}catch(_){prompt('Скопируйте список:',tx)}}
+ else if(a=='ai')runAI();
+ else if(a=='fc')pickCat(id);
+ else if(a=='ot'){S.ot=v;render()}
+ else if(a=='nc')openM(0,{cat:id});
+ else if(a=='cshape'||a=='cmech'||a=='cfab'||a=='ccol'){const c=S.cf;if(!c)return;if(a=='cshape')c.shape=v;if(a=='cmech')c.mech=v;if(a=='cfab')c.fab=v;if(a=='ccol')c.col=+v;applyCfg()}
+ else if(a=='mk'){S.tab='orders';render();openM(0,{t:S.ai.t,w:+S.ai.w,d:+S.ai.d,h:+S.ai.h,mech:S.ai.m,w2:S.ai.w2})}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.a=='pick'){S.oid=+t.value;render()}else if(t.dataset.a=='pickf'){S.oid=+t.value;render()}
+ else if(t.dataset.k){const[g,k]=t.dataset.k.split('.');if(g=='ai'){if(t.type=='checkbox'){S.ai[k]=t.checked;draw();return}S.ai[k]=t.value;if(t.dataset.r)render()}else if(g=='pr'){D.prices[k]=k=='cur'?t.value:(+t.value||0);sv()}}
+ else if(t.id=='fi'&&t.files[0]){const f=t.files[0];S.ai.file=f;const r=new FileReader();r.onload=()=>{S.ai.img=r.result;render()};r.readAsDataURL(f)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.live){S.ai.ang=+t.value;draw()}});
+render();
+</script></body></html>
